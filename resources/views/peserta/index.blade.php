@@ -4,7 +4,7 @@
         <a href="{{ route('create') }}" class="btn btn-primary">Tambah Peserta</a>
     </div>
     <table class="table table-bordered">
-        <thead>
+        <thead class="table-dark">
             <tr>
                 <th>No</th>
                 <th>Name</th>

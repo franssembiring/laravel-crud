@@ -171,9 +171,10 @@
         <ul class="sidebar-menu">
             <li><a href="{{ url('peserta') }}" class="active">Dashboard</a></li>
             <li><a href="{{ url('role') }}">Role</a></li>
-            <li><a href="#">Produk</a></li>
-            <li><a href="#">Pesanan</a></li>
-            <li><a href="#">Pengaturan</a></li>
+            <li><a href="{{ route('product.index') }}">Product</a></li>
+            <li><a href="{{ route('category.index')}}">Category</a></li>
+            <li><a href="{{ route('order.index')}}">Transaction Order</a></li>
+            <li><a href="#">Setting</a></li>
         </ul>
     </aside>
     <!-- Main Area -->
@@ -183,14 +184,14 @@
         <header class="navbar">
             <div><strong>Dashboard Overview</strong></div>
             <div class="user-profile">
-                <span>Admin User</span>
+                <span>{{ auth()->user()->name }}</span>
                 <div class="avatar">A</div>
             </div>
         </header>
 
         <!-- Content -->
         <main class="content">
-            <h1 class="page-title">{{ $title }}</h1>
+            <h1 class="page-title">{{ $title ?? '' }}</h1>
             @yield('content')
         </main>
 
