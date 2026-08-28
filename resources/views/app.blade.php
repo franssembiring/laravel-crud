@@ -171,10 +171,21 @@
         <ul class="sidebar-menu">
             <li><a href="{{ url('peserta') }}" class="active">Dashboard</a></li>
             <li><a href="{{ url('role') }}">Role</a></li>
+            <li><a href="{{ url('menu') }}">Menu</a></li>
             <li><a href="{{ route('product.index') }}">Product</a></li>
-            <li><a href="{{ route('category.index')}}">Category</a></li>
-            <li><a href="{{ route('order.index')}}">Transaction Order</a></li>
+            <li><a href="{{ route('category.index') }}">Category</a></li>
+            <li><a href="{{ route('order.index') }}">Transaction Order</a></li>
             <li><a href="#">Setting</a></li>
+            <li>
+                <a href="#"
+                    onclick="event.preventDefault(); if (confirm('Yakin mau logout ?')) { document.getElementById('logout').submit(); }">
+                    Logout
+                </a>
+            </li>
+
+            <form action="{{ route('logout') }}" id="logout" method="post" class="d-none">
+                @csrf
+            </form>
         </ul>
     </aside>
     <!-- Main Area -->

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('order_id')->constrained('orders')
             ->cascadeOnDelete();
-            $table->foreignId('product)id')->constrained('products')
+            $table->foreignId('product_id')->constrained('products')
             ->cascadeOnDelete();
             $table->integer('order_qty');
             $table->decimal('order_price', 15, 2);

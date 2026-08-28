@@ -14,7 +14,6 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
         $title = 'Product Data';
         $products = Product::with('category')->orderBy('id', 'DESC')->get();
         return view('product.index', compact('title', 'products'));
@@ -25,7 +24,6 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
         $title = 'Create Product Data';
         $categories = Category::get();
         return view('product.create', compact('title', 'categories'));
@@ -36,12 +34,12 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
         $data = [
             'category_id' => $request->category_id,
-            'name' => $request->name,
-            'price' => $request->price,
-            'description' => $request->description
+            'name'        => $request->name,
+            'price'       => $request->price,
+            'description' => $request->description, // Added missing comma
+            'qty'         => $request->qty,          // Fixed syntax
         ];
 
         // Jika User mengupload data
@@ -58,9 +56,10 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
-        $title = 'Show Data';
-        return view('product.index', compact('title'));
+        $categories = Category::get();
+        $products = Product::findOrFail($id); // Changed 'id' string to $id variable
+        $title = 'Detail Product';
+        return view('product.index', compact('title', 'products', 'categories'));
     }
 
     /**
@@ -68,11 +67,9 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
-        //
         $title = "Edit Product";
         $categories = Category::get();
-        // $edit = Product::find($id); Blank
-        $edit = Product::findOrFail($id); // 404 Not Found
+        $edit = Product::findOrFail($id);
         return view('product.edit', compact('title', 'categories', 'edit'));
     }
 
@@ -83,17 +80,19 @@ class ProductController extends Controller
     {
         $data = [
             'category_id' => $request->category_id,
-            'name' => $request->name,
-            'price' => $request->price,
-            'description' => $request->description
+            'name'        => $request->name,
+            'price'       => $request->price,
+            'description' => $request->description, // Added missing comma
+            'qty'         => $request->qty,          // Fixed: changed 'qty' -> qty to 'qty' => $request->qty
         ];
 
         if ($request->hasFile('photo')) {
             if ($product->photo) {
                 Storage::disk('public')->delete($product->photo);
             }
-            $data['photo'] = $request->file('photo')->store('product', 'public');
+            $data['photo'] = $request->file('photo')->store('products', 'public'); // Unified path to 'products'
         }
+
         $product->update($data);
         return redirect()->to('product')->with('success', 'Update product successfully!');
     }
@@ -101,7 +100,6 @@ class ProductController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-
     public function destroy(Product $product)
     {
         if ($product->photo) {

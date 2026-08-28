@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->string('order_code');
+            $table->string('order_code')->unique();
             $table->decimal('order_amount', 15, 2);
-            $table->decimal('order_change', 15, 2);
-            $table->boolean('status')->default(1);
+            $table->decimal('order_change', 15, 2)->default(0);
+
+            // PERBAIKAN: Mengubah tipe kolom status dari integer ke string
+            $table->string('status')->default('pending');
+
             $table->timestamps();
         });
     }
