@@ -539,7 +539,9 @@
                     window.snap.pay(result.snap_token, {
                         onSuccess: function(result) {
                             alert("Payment success!");
-                            emptyCart();
+                            window.open('/order/${result.order_id}/print', '_blank');
+                            // cart[];
+                            displayCart();
                             location.reload();
                         },
                         onPending: function(result) {

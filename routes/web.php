@@ -55,6 +55,10 @@ Route::middleware('auth')->group(function(){
     Route::resource('menu', MenuController::class);
     Route::get('menu/sidebar', [MenuController::class, 'sidebar']);
     Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+    Route::get('/order/{id}/print', [OrderController::class, 'printReceipt'])->name('order.print');
 });
 // Role
-Route::resource('role', RoleController::class);
+Route::middleware(['auth', 'admin'])->group(function () {});
+Route::middleware(['auth', 'kasir'])->group(function () {});
+Route::middleware(['auth', 'pimpinan'])->group(function () {});
+

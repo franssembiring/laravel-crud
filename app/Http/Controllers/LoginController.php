@@ -18,7 +18,14 @@ class LoginController extends Controller
         ]);
         if(Auth::attempt($credentials)){
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+            $user = Auth::user();
+            if ($user->role_id == 1) {
+                return redirect()->intended('/admin/dashboard');
+            } else if ($user->role_id == 2) {
+                return redirect()->intended('/cashier/dashboard');
+            } else {
+                return redirect()->intended('/dashboard');
+            }
         }
         return back()
         ->withErrors(['email' => 'Invalid Email or password'])
